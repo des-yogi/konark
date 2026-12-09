@@ -137,10 +137,11 @@
       padding-inline-start: $space-24;
     }
 
-    ul {
-      list-style: disc;
-    }
+    // ul {
+    //   list-style: disc;
+    // }
 
+    li ul,
     li + li {
       margin-top: $space-16;
     }

@@ -106,11 +106,10 @@
 
   &__help-text {
     display: block;
-    margin-top: 9px;
-    font-size: 14px;
-    line-height: 1.5;
-    letter-spacing: -0.02em;
-    color: var(--text-primary);
+    margin-top: 6px;
+    font-size: $font-size-sm;
+    line-height: 1.35;
+    color: var(--text-primary); // input-text-error?
 
     &:empty {
       display: none;

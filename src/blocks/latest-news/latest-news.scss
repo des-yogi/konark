@@ -53,7 +53,7 @@
 
     // The first (featured) card takes the whole row
     @include media-up('md') {
-      &:first-child {
+      &:has(> .news-card--featured) {
         grid-column: 1 / -1;
       }
     }

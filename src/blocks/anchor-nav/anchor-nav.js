@@ -6,7 +6,12 @@ function initAnchorNav() {
 
   if (!nav) return;
 
-  const items = [...nav.querySelectorAll('a[href^="#"]')]
+  // const items = [...nav.querySelectorAll('a[href^="#"]')]
+  //   .map((link) => ({ link, section: document.querySelector(link.hash) }))
+  //   .filter((item) => item.section);
+  // Links may be absolute (MODX adds the page URL before the hash because of <base href>)
+  const items = [...nav.querySelectorAll('a[href*="#"]')]
+    .filter((link) => link.pathname === location.pathname)
     .map((link) => ({ link, section: document.querySelector(link.hash) }))
     .filter((item) => item.section);
 

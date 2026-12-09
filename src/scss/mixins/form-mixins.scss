@@ -45,10 +45,10 @@
 
 @mixin field-help-text {
   display: block;
-  padding-top: 0.4em;
+  margin-top: 6px;
   font-size: $font-size-sm;
-  line-height: 1.2em;
-  color: $text-muted;
+  line-height: 1.35;
+  color: var(--text-primary);
 
   &:empty { // stylelint-disable-line
     display: none;
