@@ -278,6 +278,11 @@ img {
     padding-left: calc(50% - #{$half-screen-xxl});
     padding-right: calc(50% - #{$half-screen-xxl});
   }
+
+  & > .container {
+    padding-right: 0;
+    padding-left: 0;
+  }
 }
 
 // Родитель. Указаны промежутки между ячейками: XS|SM|MD|LG|XL|XXL;

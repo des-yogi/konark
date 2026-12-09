@@ -59,7 +59,7 @@
     align-self: center;
     padding: var(--cover-padding);
     border-radius: $radius-28;
-    background-color: var(--bg-secondary);
+    background-color: var(--bg-overlay-subtle); // --bg-secondary
 
     @include media-up('md') {
       align-self: flex-start;
@@ -69,14 +69,14 @@
     &--accent {
       background-color: var(--tag-blue-light);
 
-      #{$block-name}__card {
-        color: var(--text-static-black);
-        background-color: var(--bg-static-white);
-      }
+      // #{$block-name}__card {
+      //   color: var(--text-static-black);
+      //   background-color: var(--bg-static-white);
+      // }
 
-      #{$block-name}__icon {
-        color: var(--palette-main-blue-60);
-      }
+      // #{$block-name}__icon {
+      //   color: var(--palette-main-blue-60);
+      // }
     }
   }
 
@@ -90,7 +90,7 @@
     block-size: var(--card-height);
     border-radius: $radius-16;
     color: var(--text-primary);
-    background-color: var(--bg-cover-inner);
+    background-color: var(--bg-static-white); // --bg-cover-inner
     box-shadow: $shadow-m;
 
     @include media-up('md') {
@@ -101,10 +101,14 @@
   }
 
   // The small card has no year: the icon is centered on both axes
-  &--sm &__card {
-    @include media-up('md') {
-      justify-content: center;
-      padding-block-start: 0;
+  &--sm {
+
+    #{$block-name}__card {
+
+      @include media-up('md') {
+        justify-content: center;
+        padding-block-start: 0;
+      }
     }
   }
 
@@ -112,7 +116,7 @@
     flex: none;
     inline-size: 42px;
     block-size: 42px;
-    color: var(--btn-secondary-icon-bg); // blue #0C419D on light, white on dark
+    color: var(--tag-blue-dark); // --btn-secondary-icon-bg
     fill: currentcolor;
   }
 
@@ -120,6 +124,7 @@
     font-size: $font-size-lg;
     font-weight: $font-weight-semibold;
     line-height: 1.5;
+    color: var(--text-static-black);
   }
 
   &__body {

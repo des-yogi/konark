@@ -316,6 +316,16 @@
     }
   }
 
+  &__submit {
+
+    &--dt-hidden {
+
+      @media (width >= 1280px) {
+        display: none;
+      }
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     &__close,
     &__toggle,
