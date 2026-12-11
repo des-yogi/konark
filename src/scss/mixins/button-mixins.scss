@@ -14,9 +14,10 @@ $button-transition: background-color $transition-time ease, box-shadow $transiti
   font-family: $font-family;
   font-size: 14px;
   font-weight: $font-weight-semibold;
-  line-height: 1.2;
+  // line-height: 1.2;
   letter-spacing: 0;
   text-transform: uppercase;
+  text-box-trim: trim-both;
 }
 
 // Makes <a> and <button> look the same before the block adds its own colors

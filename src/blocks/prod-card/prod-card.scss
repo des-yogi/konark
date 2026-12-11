@@ -69,6 +69,7 @@
   }
 
   &__body {
+    flex: 1;
     display: flex;
     flex-direction: column;
     gap: $space-8;
@@ -109,7 +110,7 @@
   }
 
   &__info {
-    margin: 0;
+    margin: auto 0 0;
   }
 
   &__row {

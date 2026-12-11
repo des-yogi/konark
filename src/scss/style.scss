@@ -135,6 +135,7 @@
 @use '../blocks/info-banner/info-banner';
 @use '../blocks/access-gate/access-gate';
 @use '../blocks/cookie-consent/cookie-consent';
+@use '../blocks/page-503/page-503';
 
 // Подключения из addCssAfter:
 @use './print' as *;

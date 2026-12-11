@@ -1,0 +1,82 @@
+@use '../../scss/variables.scss' as *;
+@use '../../scss/mixins.scss' as *;
+
+// Maintenance page: full viewport height, the logo at the top, the content centered in the rest.
+// The capsules are a background picture centered in the block in their natural size (no scaling),
+// the parts outside the block are clipped.
+.page-503 {
+  position: relative;
+  isolation: isolate; // keeps the background picture (z-index: -1) inside the block
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100svh;
+  overflow: clip;
+  text-align: center;
+
+  &__pills {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    z-index: -1;
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+
+  // The image is wider than the mobile screen: it must not be shrunk by the global img rules
+  &__pills-img {
+    display: block;
+    max-inline-size: none;
+    block-size: auto;
+
+    @include media-up('md') {
+      width: 718px;
+      height: 894px;
+    }
+
+    @include media-up('lg') {
+      width: 1069px;
+      height: 648px;
+    }
+  }
+
+  &__inner {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    padding-block: 35px $space-40;
+  }
+
+  &__logo {
+    flex: none;
+    color: var(--btn-primary-bg);
+  }
+
+  // Auto margins center the content in the space under the logo
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-block: auto;
+    padding-block-start: $space-40;
+  }
+
+  // Typography and colors (incl. strong) come from the global .h3. Three lines as in the mockup
+  &__title {
+    max-inline-size: 11.5em;
+    margin: 0;
+
+    strong {
+      display: block;
+    }
+  }
+
+  &__text {
+    margin: $space-12 0 0;
+    color: var(--text-secondary);
+  }
+
+  &__btn {
+    margin-block-start: $space-32;
+  }
+}

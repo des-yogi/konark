@@ -92,6 +92,14 @@
       -webkit-appearance: none; // stylelint-disable-line  property-no-vendor-prefix
     }
 
+    &.is-invalid {
+      border-color: var(--input-border-error) !important;
+
+      & + #{$block-name}__help-text {
+        color: var(--input-border-error);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       transition: none;
     }
