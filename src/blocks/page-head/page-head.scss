@@ -66,6 +66,11 @@
       margin-top: 1em;
     }
 
+    &:empty,
+    &:not(:has(*)) {
+      display: none;
+    }
+
     &--nav {
       @media (width >= 1280px) {
 

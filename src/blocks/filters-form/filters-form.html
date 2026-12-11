@@ -36,17 +36,38 @@ Include it ONCE per page, inside <aside class="catalog__filters">, outside of th
           <fieldset class="filters-form__fieldset">
             <legend class="visually-hidden">Група</legend>
             <div class="filters-form__options  js-filters-options">
-              <div class="filters-form__list">
-                @@include('../../blocks/field-checkbox/field-checkbox.html', {"text": "Option 1", "count": "10", "checked": "1", "disabled": "", "mod": "field-checkbox--option"})
-                @@include('../../blocks/field-checkbox/field-checkbox.html', {"text": "Option 2", "count": "10", "checked": "", "disabled": "", "mod": "field-checkbox--option"})
-                @@include('../../blocks/field-checkbox/field-checkbox.html', {"text": "Option 3", "count": "10", "checked": "", "disabled": "", "mod": "field-checkbox--option"})
-                @@include('../../blocks/field-checkbox/field-checkbox.html', {"text": "Option 4", "count": "10", "checked": "1", "disabled": "", "mod": "field-checkbox--option"})
-                @@include('../../blocks/field-checkbox/field-checkbox.html', {"text": "Option 5", "count": "10", "checked": "", "disabled": "", "mod": "field-checkbox--option"})
-                @@include('../../blocks/field-checkbox/field-checkbox.html', {"text": "Option 6", "count": "10", "checked": "", "disabled": "", "mod": "field-checkbox--option"})
-                @@include('../../blocks/field-checkbox/field-checkbox.html', {"text": "Option 7", "count": "10", "checked": "", "disabled": "", "mod": "field-checkbox--option"})
-                @@include('../../blocks/field-checkbox/field-checkbox.html', {"text": "Option 8", "count": "10", "checked": "", "disabled": "", "mod": "field-checkbox--option"})
-                @@include('../../blocks/field-checkbox/field-checkbox.html', {"text": "Option 9", "count": "10", "checked": "", "disabled": "", "mod": "field-checkbox--option"})
-              </div>
+              <ul class="filters-form__list">
+                <li class="filters-form__list-item">
+                  <a class="filters-form__item-link" aria-current="page">
+                    Рецептурні препарати
+                    <span class="field-checkbox__count">10</span>
+                  </a>
+                </li>
+                 <li class="filters-form__list-item">
+                  <a href="#" class="filters-form__item-link">
+                    Безрецептурні препарати
+                    <span class="field-checkbox__count">10</span>
+                  </a>
+                </li>
+                 <li class="filters-form__list-item">
+                  <a href="#" class="filters-form__item-link">
+                    Косметичні вироби
+                    <span class="field-checkbox__count">10</span>
+                  </a>
+                </li>
+                 <li class="filters-form__list-item">
+                  <a href="#" class="filters-form__item-link">
+                    Бади і вітаміни
+                    <span class="field-checkbox__count">10</span>
+                  </a>
+                </li>
+                 <li class="filters-form__list-item">
+                  <a href="#" class="filters-form__item-link">
+                    Медичні вироби
+                    <span class="field-checkbox__count">10</span>
+                  </a>
+                </li>
+              </ul>
             </div>
           </fieldset>
         </div>
@@ -86,6 +107,14 @@ Include it ONCE per page, inside <aside class="catalog__filters">, outside of th
             <legend class="visually-hidden">АТС Класифікація</legend>
             <div class="filters-form__options  js-filters-options">
               <div class="filters-form__list">
+                <div class="field-checkbox  field-checkbox--option">
+                  <label class="field-checkbox__name">
+                    <input class="field-checkbox__input" type="checkbox" name="any-10" value="">
+                    <span class="field-checkbox__name-text">A01AA51 Натрій фторид, комбінації</span>
+                    <span class="field-checkbox__count">10</span>
+                  </label>
+                </div>
+
                 @@include('../../blocks/field-checkbox/field-checkbox.html', {"text": "Option 1", "count": "10", "checked": "", "disabled": "", "mod": "field-checkbox--option"})
                 @@include('../../blocks/field-checkbox/field-checkbox.html', {"text": "Option 2", "count": "10", "checked": "", "disabled": "", "mod": "field-checkbox--option"})
                 @@include('../../blocks/field-checkbox/field-checkbox.html', {"text": "Option 3", "count": "10", "checked": "", "disabled": "", "mod": "field-checkbox--option"})

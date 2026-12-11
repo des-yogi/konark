@@ -130,9 +130,12 @@
     "review-modal": [],
     "info-banner": [],
     "access-gate": [],
-    "cookie-consent": []
+    "cookie-consent": [],
+    "page-503": []
   },
-  "moduleJs": ["src/blocks/hero/hero-emblem.js"],
+  "moduleJs": [
+    "src/blocks/hero/hero-emblem.js"
+  ],
   "addCssBefore": [
     "../../node_modules/swiper/swiper-bundle.min.css",
     "../../node_modules/@fancyapps/ui/dist/fancybox/fancybox.css",
