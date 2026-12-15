@@ -82,11 +82,27 @@
   &__item {
     display: flex;
     gap: $space-16;
-    align-items: center;
+    align-items: flex-start;
     margin: 0; // resets the global `li + li` margin
     padding: $space-24 $space-24 $space-24 $space-20;
     border-radius: $radius-24;
-    background-color: var(--tag-bg);
+    // background-color: var(--tag-bg);
+    background-color: var(--bg-overlay-subtle);
+
+    @include media-down('sm') {
+      flex-direction: column;
+    }
+  }
+
+  &__icon-wrapper {
+    flex: 0 0 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    border-radius: $radius-16;
+    background-color: var(--bg-tertiary);
   }
 
   &__icon {
@@ -96,7 +112,16 @@
   }
 
   &__item-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px 0;
     margin: 0;
     color: var(--text-primary);
+  }
+
+  &__descr {
+    display: block;
+    font-size: $font-size;
+    font-weight: 400;
   }
 }
