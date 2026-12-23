@@ -47,6 +47,7 @@ $alpha-bases: (
   'white-a': 255 255 255,
   'black-a': 15 16 19,
   'blue-a': 9 55 135,
+  'green-a': 15 140 34,
 );
 
 $alpha-steps: (
@@ -83,6 +84,9 @@ $alpha-steps: (
     50: 40%,
     70: 56%,
     85: 72%,
+  ),
+  'green-a': (
+    10: 10%,
   ),
 );
 
@@ -126,6 +130,10 @@ $tokens: (
 
   // hero
   'hero-emblem': ('main-blue-5', 'main-blue-70'), // 3D emblem in hero (not a Figma token)
+
+  // draft-exemption label
+  'draft-exemption-color': ('green-60', 'main-blue-5'),
+  'draft-exemption-bg': ('green-a-10', 'white-a-15'),
 
   // Text
   'text-primary': ('grey-95', 'main-blue-5'), // Text/Black

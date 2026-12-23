@@ -97,7 +97,7 @@
   &__param-value {
     @include product-info-strong;
 
-    margin-inline-start: auto;
+    // margin-inline-start: auto;
     text-align: end;
 
     @include media-up('md') {
@@ -127,7 +127,7 @@
 
   &__spec-value {
     margin: 0;
-    margin-inline-start: auto;
+    // margin-inline-start: auto;
     text-align: end;
     color: var(--text-secondary);
   }

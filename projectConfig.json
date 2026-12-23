@@ -131,7 +131,10 @@
     "info-banner": [],
     "access-gate": [],
     "cookie-consent": [],
-    "page-503": []
+    "page-503": [],
+    "copyrights": [],
+    "otc-warning": [],
+    "draft-exemption": []
   },
   "moduleJs": [
     "src/blocks/hero/hero-emblem.js"

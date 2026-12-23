@@ -33,6 +33,11 @@
     scroll-behavior: smooth;
   }
 
+  // &:has(.otc-warning) {
+  //   --page-offset-end: calc(var(--otc-warning-height) + #{$footer-gap});
+  //   --page-footer-rounded: 1;
+  // }
+
   // font-size: 15px;
 
   &__inner {
@@ -350,6 +355,10 @@ img {
   @include media-up('xl') {
     padding-block: 64px;
   }
+}
+
+.js-counter {
+  font-variant-numeric: tabular-nums;
 }
 
 // Swiper
