@@ -9,7 +9,8 @@
   $block-name: &; // #{$block-name}__element
 
   --faq-number-width: 30px;
-  --faq-gap: 24px; // between the number, the title and the icon
+  --faq-gap: 4px; // between the number, the title and the icon
+  --faq-gap-md: 24px; // between the number, the title and the icon
   --faq-padding-inline: 8px;
   // Left and right edges of the answer: the title column (number + gap on the left, gap + icon on the right)
   --faq-content-start: calc(var(--faq-padding-inline) + var(--faq-number-width) + var(--faq-gap));
@@ -33,16 +34,21 @@
   &__trigger {
     display: flex;
     gap: var(--faq-gap);
-    align-items: flex-start;
+    align-items: baseline;
     width: 100%;
     padding: $space-16 var(--faq-padding-inline) $space-20;
     border: 0;
     border-radius: $radius-14;
     font: inherit;
     text-align: start;
+    // line-height: 1.5;
     color: var(--text-primary);
     background: none;
     cursor: pointer;
+
+    @include media-up('md') {
+      gap: var(--faq-gap-md);
+    }
 
     // The arrow turns ↗ → → ↘ (hover, open); the rotation is one custom property so the states do not fight
     --faq-icon-rotate: 0deg;
@@ -53,8 +59,8 @@
       width: var(--faq-number-width);
       font-size: 16px;
       font-weight: 600;
-      line-height: 1.5;
-      letter-spacing: -0.02em;
+      letter-spacing: normal;
+      text-box: trim-both cap alphabetic;
     }
 
     &[aria-expanded='false'] {
@@ -89,6 +95,10 @@
   &__content {
     padding: 0 var(--faq-content-end) $space-20 var(--faq-content-start); // the row keeps its own 20px bottom padding, so the gap under the title is 20px
     color: var(--text-secondary);
+
+    @include media-up('md') {
+      --faq-content-start: calc(var(--faq-padding-inline) + var(--faq-number-width) + var(--faq-gap-md));
+    }
 
     > :first-child {
       margin-top: 0;

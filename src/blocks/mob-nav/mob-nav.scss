@@ -256,11 +256,13 @@
     font-weight: 400;
     line-height: 1.5;
     text-decoration: none;
+    text-align: center;
     color: var(--text-primary);
 
     @include media-up('md') {
       justify-content: flex-start;
       margin-inline: 0;
+      text-align: initial;
     }
   }
 

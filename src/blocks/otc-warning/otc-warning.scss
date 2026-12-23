@@ -1,0 +1,152 @@
+@use '../../scss/variables' as *;
+@use '../../scss/mixins' as *;
+
+// The law: at least 15% of the AREA of the screen. 0.3% is a spare for the rounded corners and the scrollbar.
+// vh is the large viewport on mobile: no jumps when the URL bar collapses
+$height: 15.3vh;
+$footer-gap: $space-40; // between the end of the footer and the panel
+
+// The pages with the warning are marked with data-otc-warning on <html> (works in the browsers without :has() too)
+.page[data-otc-warning] {
+  --otc-warning-height: #{$height};
+  --page-offset-end: calc(var(--otc-warning-height) + #{$footer-gap}); // free space after the footer, used by .page-footer__panel
+  --page-footer-rounded: 1; // rounded bottom of the footer, used by .page-footer__panel
+
+  scroll-padding-block-end: var(--otc-warning-height); // anchors and focused elements do not stop under the panel
+
+  // From lg the panel is narrower than the screen, so it has to be higher to keep the area.
+  // Approximate values for the browsers without tan() / atan2() (Chrome < 111)
+  @include media-up('lg') {
+    --otc-warning-height: 16.5vh;
+  }
+
+  @include media-up('xxl') {
+    --otc-warning-height: 20vh;
+  }
+
+  // The exact ratio: screen width / panel width. Keep in sync with the paddings and the max width of .container
+  @supports (width: calc(1px * tan(atan2(1px, 1px)))) {
+    @include media-up('lg') {
+      --otc-warning-height: calc(#{$height} * tan(atan2(100vw, 100vw - 2 * #{$space-32})));
+    }
+
+    @include media-up('xl') {
+      --otc-warning-height: calc(#{$height} * tan(atan2(100vw, min(100vw, #{$container-xxl}) - 2 * #{$space-48})));
+    }
+  }
+}
+
+// Legal warning fixed at the bottom of the screen: full width below lg, inside the .container from lg.
+// Everything is fluid: the title takes the full width of the panel in one line (in two lines if the panel is high)
+// and is stretched vertically to fill the height that is left.
+.otc-warning {
+  // Width of the title in em (Oswald 300, uppercase, letter-spacing -0.04em) + 1% spare:
+  // the whole phrase and the longer line of the two. Update them if the text changes
+  --title-width: 23.3;
+  --title-width-wrapped: 12.95;
+
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 10; // above the content, below the header (100), menus and modals
+  block-size: var(--otc-warning-height);
+  container: otc-warning / size;
+
+  &:lang(en) {
+    --title-width: 17.5;
+    --title-width-wrapped: 9;
+  }
+
+  @include media-down('lg') {
+    &.container {
+      padding-inline: 0;
+    }
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 3cqb;
+    block-size: 100%;
+    padding: 8cqb clamp(#{$space-16}, 2.4cqi, #{$space-32}) 11cqb;
+    border-radius: $radius-32 $radius-32 0 0;
+    font-family: 'Oswald', 'Arial Narrow', sans-serif;
+    font-weight: 300;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--text-accent-soft);
+    background-color: var(--bg-overlay-subtle);
+    box-shadow: $shadow-m;
+    backdrop-filter: blur(20px);
+  }
+
+  // Takes the height left by the text below; the title is measured against this box
+  &__title {
+    flex: 1;
+    display: grid;
+    place-content: center;
+    min-block-size: 0;
+    margin: 0;
+    container-type: size;
+  }
+
+  &__title-text {
+    --lines: 1;
+    --line-height: 1.1;
+
+    // Full width, but not higher than the box (low screens)
+    font-size: min(100cqi / var(--title-width), 100cqb / (var(--lines) * var(--line-height)));
+    line-height: var(--line-height);
+    letter-spacing: -0.04em; // here, not on the panel: em must be counted from this font size
+    white-space: nowrap;
+
+    // tan(atan2(a, b)) is a / b without units: the height of the box / the height of the text
+    scale: 1 tan(atan2(100cqb, var(--lines) * var(--line-height) * 1em));
+
+    @container otc-warning (aspect-ratio < 6.5) {
+      --lines: 2;
+      --title-width: var(--title-width-wrapped);
+
+      white-space: normal;
+    }
+  }
+
+  &__text {
+    margin: 0;
+    font-size: max(10px, 14cqb);
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+
+    @container otc-warning (aspect-ratio < 6.5) {
+      font-size: max(10px, 10cqb);
+    }
+  }
+
+  // Browsers without container units (Safari < 16, Chrome < 105, Firefox < 110): the same layout in vw / vh, not stretched
+  @supports not (width: 1cqi) {
+    &__panel {
+      gap: 0.4vh;
+      padding: 1.2vh $space-16 1.6vh;
+    }
+
+    &__title-text {
+      font-size: min(3.7vw, 7vh, 60px);
+    }
+
+    &__text {
+      font-size: max(10px, 2.1vh);
+    }
+
+    @media (orientation: portrait) {
+      &__title-text {
+        font-size: min(6.8vw, 4vh);
+        white-space: normal;
+      }
+
+      &__text {
+        font-size: max(10px, 1.5vh);
+      }
+    }
+  }
+}

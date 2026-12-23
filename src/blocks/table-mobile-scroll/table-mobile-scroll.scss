@@ -25,7 +25,8 @@
     outline-offset: $focus-ring-offset;
   }
 
-  table {
+  table,
+  .table {
     // table-layout: fixed;
     margin: 0;
     width: 100%;
@@ -33,6 +34,8 @@
     caption {
       position: sticky;
       left: 0;
+      width: fit-content;
+      text-align: left;
     }
   }
 }

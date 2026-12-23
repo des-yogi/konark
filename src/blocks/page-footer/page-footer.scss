@@ -18,12 +18,18 @@
   }
 
   &__panel {
+    --radius: #{$radius-32}; // in the media queries change only this variable
+
     display: flex;
     flex-direction: column;
     gap: $space-20;
     padding: $space-48 $space-16 $space-24;
     border-radius: $radius-32 $radius-32 0 0;
     background-color: var(--bg-overlay-subtle);
+
+    // the bottom is rounded only on the pages with otc-warning
+    margin-block-end: var(--page-offset-end, 0px);
+    border-radius: var(--radius) var(--radius) calc(var(--radius) * var(--page-footer-rounded, 0)) calc(var(--radius) * var(--page-footer-rounded, 0));
 
     @include media-up('md') {
       border-top-left-radius: $radius-48;
@@ -89,8 +95,8 @@
     }
   }
 
-  &__note,
-  &__copyright {
+  // &__copyright
+  &__note {
     margin: 0; // the global `p` margin must not apply here
     font-size: 14px;
     line-height: 1.5;

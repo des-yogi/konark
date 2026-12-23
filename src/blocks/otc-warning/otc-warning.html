@@ -1,0 +1,17 @@
+<!--DEV
+@@include('blocks/otc-warning/otc-warning.html')
+
+Legal warning for the pages of non-prescription medicines, fixed at the bottom of the screen (~15% of its height).
+1. Mark the page: <html class="no-js  page" ... data-otc-warning> (free space and rounded bottom of the footer).
+2. Include the block right after .page__inner (direct child of body).
+If the title text changes, update --title-width and --title-width-wrapped in otc-warning.scss.
+-->
+
+<div class="container  otc-warning" role="note">
+  <div class="otc-warning__panel">
+    <p class="otc-warning__title">
+      <span class="otc-warning__title-text">Самолікування може бути шкідливим для вашого здоров’я</span>
+    </p>
+    <p class="otc-warning__text">Перед застосуванням препарату ознайомтесь з інструкцією та проконсультуйтесь з лікарем</p>
+  </div>
+</div>

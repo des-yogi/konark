@@ -136,6 +136,9 @@
 @use '../blocks/access-gate/access-gate';
 @use '../blocks/cookie-consent/cookie-consent';
 @use '../blocks/page-503/page-503';
+@use '../blocks/copyrights/copyrights';
+@use '../blocks/otc-warning/otc-warning';
+@use '../blocks/draft-exemption/draft-exemption';
 
 // Подключения из addCssAfter:
 @use './print' as *;
