@@ -3,6 +3,7 @@
 * https://des-yogi.github.io/konark/
 * https://des-yogi.github.io/konark/catalog
 * https://des-yogi.github.io/konark/product
+* https://des-yogi.github.io/konark/product-2
 * https://des-yogi.github.io/konark/about
 * https://des-yogi.github.io/konark/news
 * https://des-yogi.github.io/konark/article
@@ -22,7 +23,4 @@
 * https://des-yogi.github.io/konark/privacy-policy
 * https://des-yogi.github.io/konark/text
 * https://des-yogi.github.io/konark/page-404
-
-
-
-
+* https://des-yogi.github.io/konark/page-503
